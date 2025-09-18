@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, f1_score
 import mlflow
-
+from sklearn.preprocessing import StandardScaler
 def load_data():
     proc_train = "data/processed/train.csv"
     proc_test  = "data/processed/test.csv"
@@ -28,8 +28,11 @@ def main(use_mlflow=True):
         {"n_estimators": 100, "max_depth": 5},
         {"n_estimators": 50, "max_depth": 10},
         {"n_estimators": 5, "max_depth": 2},
-         {"n_estimators": 2, "max_depth": 5},
+        {"n_estimators": 2, "max_depth": 5},
         {"n_estimators": 200, "max_depth": None},
+        {"n_estimators": 150, "max_depth": 8},
+        {"n_estimators": 100, "max_depth": 12},
+
     ]
 
     for params in experiments:
