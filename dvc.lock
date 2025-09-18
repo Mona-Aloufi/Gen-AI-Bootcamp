@@ -1,0 +1,50 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw/wine.csv
+      hash: md5
+      md5: 2925c4a8cd201c79d97d3d283429ef23
+      size: 12261
+      isexec: true
+    - path: src/preprocess.py
+      hash: md5
+      md5: 84dc58de49c9dced3acd47aa9cff28e3
+      size: 543
+      isexec: true
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 76f363447dc2d007f4e65eaf6bb59319
+      size: 2614
+      isexec: true
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 76ca4569905012bf647fcea9752b4412
+      size: 9824
+      isexec: true
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 76f363447dc2d007f4e65eaf6bb59319
+      size: 2614
+      isexec: true
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 76ca4569905012bf647fcea9752b4412
+      size: 9824
+      isexec: true
+    - path: src/train.py
+      hash: md5
+      md5: a28a9ae6d2a4b15687094b762d5a6284
+      size: 2793
+      isexec: true
+    outs:
+    - path: artifacts/
+      hash: md5
+      md5: 10ca6385854950849952b441baf9a61e.dir
+      size: 230
+      nfiles: 5

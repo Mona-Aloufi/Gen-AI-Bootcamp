@@ -12,3 +12,4 @@ mlruns/
 # DVC
 data/processed/
 #*.lock
+/artifacts
