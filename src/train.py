@@ -28,6 +28,7 @@ def main(use_mlflow=True):
         {"n_estimators": 100, "max_depth": 5},
         {"n_estimators": 50, "max_depth": 10},
         {"n_estimators": 5, "max_depth": 2},
+         {"n_estimators": 2, "max_depth": 5},
         {"n_estimators": 200, "max_depth": None},
     ]
 
